@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatar Studio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="app-mark" aria-hidden="true"></span>
+        <h1>Avatar Studio</h1>
+      </div>
+      <a class="header-link" href="https://huggingface.co/spaces/black-forest-labs/flux-3-image-klein"
+        target="_blank" rel="noopener noreferrer"
+        title="Open the official Black Forest Labs FLUX 3 Image Klein Hugging Face Space to try the prompt upsampler online">Try FLUX 3 online in Huggingface Space</a>
+    </div>
+  </header>
+  <main class="workspace">
+    <form id="image-form" class="settings" aria-labelledby="settings-title">
+      <div class="panel-heading">
+        <h2 id="settings-title">Portrait settings</h2>
+      </div>
+      <div class="fields">
+        <div class="field">
+          <div class="field-label-row field-label-split">
+            <label for="description">Describe your avatar</label>
+            <button id="examples-open" class="text-link" type="button">See examples</button>
+          </div>
+          <textarea id="description" rows="11" maxlength="4000" required aria-describedby="prompt-help"
+            placeholder="Studio photograph, head-and-shoulders portrait of a person in their thirties with short dark hair and a navy crew-neck sweater. Centered, facing the camera straight on with level shoulders, a calm neutral expression, closed lips, and eyes looking into the lens. Soft even studio lighting, natural skin texture, and a plain light gray background."></textarea>
+          <p id="prompt-help" class="hint">Include the pose, expression and background.</p>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="seed">Seed</label>
+            <button id="seed-help-toggle" class="help-toggle" type="button"
+              aria-expanded="false" aria-controls="seed-help" aria-label="What is a seed?">?</button>
+          </div>
+          <div class="seed-row">
+            <input id="seed" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+              placeholder="Random" aria-describedby="seed-help">
+            <button id="seed-random" class="secondary-button" type="button">Random</button>
+          </div>
+          <p id="seed-help" class="help-box" hidden>
+            A seed is a starting number for the portrait. Using the same seed with the same description, model, and shape creates the same image again. Leave it blank or click Random to get a new look, or reuse a seed from History to adjust a detail while keeping the portrait mostly the same.
+          </p>
+        </div>
+        <div class="field">
+          <label for="model">Image model</label>
+          <select id="model" disabled></select>
+        </div>
+        <div class="field">
+          <label for="shape">Image shape</label>
+          <select id="shape">
+            <option value="portrait">Portrait</option>
+            <option value="square">Square</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button id="generate" type="submit" disabled>Generate avatar</button>
+        <progress id="generation-progress" aria-label="Generation progress" hidden></progress>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+    <div class="viewer">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">Preview</h2>
+          <div class="preview-actions">
+            <span id="preview-seed" class="preview-seed" hidden></span>
+            <a id="save" download hidden>Download PNG</a>
+          </div>
+        </div>
+        <div class="canvas">
+          <div id="placeholder" class="preview-empty">
+            <span class="crop-mark" aria-hidden="true"></span>
+            <p>Your portrait will appear here.</p>
+          </div>
+          <img id="image" alt="Generated avatar portrait" hidden>
+        </div>
+      </section>
+      <section class="history" aria-labelledby="history-title">
+        <div class="panel-heading">
+          <h2 id="history-title">History</h2>
+        </div>
+        <p id="history-status" role="status"></p>
+        <ul id="history-list"></ul>
+      </section>
+    </div>
+    <details id="logs-panel" class="logs-panel">
+      <summary>Raw logs</summary>
+      <div id="logs-console" class="logs-console" role="region" aria-label="ComfyUI log output" tabindex="0">
+        <p id="logs-status" role="status"></p>
+        <dl id="logs-list"></dl>
+      </div>
+    </details>
+  </main>
+  <dialog id="examples-modal" class="examples-modal" aria-labelledby="examples-title">
+    <div class="modal-header">
+      <div>
+        <h2 id="examples-title">Example prompts</h2>
+        <p class="modal-subtitle">Choose an example to fill in the description, seed, and image shape.</p>
+      </div>
+      <button id="examples-close" class="secondary-button modal-close" type="button" aria-label="Close examples">Close</button>
+    </div>
+    <ul id="examples-list" class="examples-list"></ul>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="frame">
+      <rect x="2" y="2" width="28" height="28" rx="4"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" rx="4" fill="#f8f8f6"/>
+  <g clip-path="url(#frame)" fill="#2148c3">
+    <circle cx="16" cy="11.5" r="4.5"/>
+    <path d="M7 30v-2a9 9 0 0 1 18 0v2z"/>
+  </g>
+  <rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="#2148c3" stroke-width="2.5"/>
+</svg>

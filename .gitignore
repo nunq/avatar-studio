@@ -1,0 +1,6 @@
+/runtime/
+/Images/
+/Open Avatar Studio.app/
+__pycache__/
+*.pyc
+.DS_Store
