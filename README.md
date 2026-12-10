@@ -3,7 +3,7 @@
 Portable, local avatar portrait generator powered by ComfyUI and Black Forest Labs FLUX Klein models. Runs offline once set up, with a minimal browser UI designed for everyday use.
 
 <p align="center">
-  <img src="docs/screenshot.jpg" alt="Avatar Studio screenshot" width="85%">
+  <img src="docs/screenshot.jpg" alt="Avatar Studio screenshot" width="100%">
 </p>
 
 ## Features
